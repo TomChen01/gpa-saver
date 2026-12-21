@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPA Saver"
+  short_description: "Plan exam prep in chat and adapt as you practice"
+  default_prompt: "Use $gpa-saver to plan my exam prep in this chat. Ask only what you need, then wait for my reply."

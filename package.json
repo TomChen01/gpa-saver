@@ -1,0 +1,17 @@
+{
+  "name": "gpa-saver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personalized exam prep from lecture slides, notes and practice papers",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "katex": "0.16.22",
+    "mathjax-full": "3.2.2"
+  },
+  "scripts": {
+    "test": "node --test tests/study.test.cjs"
+  }
+}
