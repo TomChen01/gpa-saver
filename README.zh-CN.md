@@ -10,7 +10,7 @@
 把这句话发给你的 Agent。
 
 ```text
-帮我安装 GPA Saver，装好后告诉我怎么用。https://github.com/TomChen01/gpa-saver
+请从 https://github.com/TomChen01/gpa-saver 安装 GPA Saver。
 ```
 
 附上课件或错题，直接说「用 GPA Saver 带我复习。我有 45 分钟，按主题讲，每个主题讲 1 道例题，再给我 3 道独立练习。」

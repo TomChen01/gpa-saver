@@ -10,7 +10,7 @@
 Send this message to your agent.
 
 ```text
-Install GPA Saver from https://github.com/TomChen01/gpa-saver and show me how to start a study session.
+Install GPA Saver from https://github.com/TomChen01/gpa-saver.
 ```
 
 Attach your slides or a problem you missed. Try “Use GPA Saver to help me study for 45 minutes. Group the material by topic, walk me through 1 example per topic, then give me 3 problems to solve on my own.”
