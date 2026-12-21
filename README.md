@@ -27,6 +27,12 @@ If your agent can't reach GitHub, [download the ZIP](https://github.com/TomChen0
 | [Diagnosis and adaptation](references/adapt.md) | With consent, ask up to 3 diagnostic questions, one at a time. Use the learner's reasoning to adjust difficulty or revisit prerequisites. When time changes, reschedule only unfinished work. |
 | [Delivery](references/delivery.md) | Follow the agreed scope and order. Stay in chat by default. Combine practice, illustrated notes, reference sheets, audio and video on request. |
 
+**Video layout**　For video, the agent asks whether to show the original slides alongside the explanation or use only original diagrams and worked equations. Either layout can follow lecture order. A companion player and notes are optional.
+
+![An English slide on compounding beside a worked calculation using the rule of 72, with a Chinese caption below.](docs/eco-compounding.png)
+
+*Macroeconomics review · Chapter 7, slide 18 · 12:45. Original slide with step-by-step working.*
+
 ## Local builds and tests
 
 For file output, the agent first prepares a [course JSON file](references/example.json). The builders read content from `lessons[].sections[]`. Keep personal course material and generated data outside the repository.
@@ -56,3 +62,7 @@ node scripts/study.cjs references/example.json build/sample handout practice she
 - Style the study pages in [study.css](assets/study.css). The player has a separate [template](assets/player.html) and [script](assets/player.js).
 
 [Quality checklist](references/quality-check.md) · [Report an issue](https://github.com/TomChen01/gpa-saver/issues)
+
+## License
+
+Original code and documentation are available under the [MIT License](LICENSE), copyright TomChen01. Course screenshots, original slides and third-party materials are excluded and remain subject to their respective owners’ rights.

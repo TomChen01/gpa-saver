@@ -4,7 +4,7 @@ Start with the approved goal, ordering and counts. Write in the agreed language.
 
 ## Video
 
-Choose the layout for this learner. When useful, show the actual slide or a close-up on the left, the current problem and progressive working on the right, and a short caption below. When reusing an example video, observe its pacing, visual cues and explanation style. Keep the recording or synthesize an original voice as authorized. Use separate display and speech text for decimals, fractions, symbols, abbreviations and years. Give thinking time before revealing each solution. Inspect cropped charts and masks. Derive chapter times from the final media. Deliver the video alone if requested.
+Use the confirmed presentation mode. With slides, show the relevant original page or detail alongside progressive working, highlighting the line or axis being discussed. For board-only video, use the source material for facts and page references while drawing the concepts and typesetting the derivation from scratch. Do not show slide images, thumbnails or crops in board-only mode. In a requested hybrid, show original pages only at agreed points. Keep captions readable in either layout. When reusing an example video, observe its pacing, visual cues and explanation style. Keep the recording or synthesize an original voice as authorized. Use separate display and speech text for decimals, fractions, symbols, abbreviations and years. Give thinking time before revealing each solution. Inspect cropped charts and masks. Derive chapter times from the final media. Deliver the video alone if requested.
 
 ## Illustrated handout
 

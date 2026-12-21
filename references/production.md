@@ -29,7 +29,7 @@ Audio produces one MP3 per lesson. Use a separate audio-only manifest when the n
 
 ## Video, then page
 
-A step contains a concise label and a single-line caption, optional say for spoken pronunciation, audio, eq (raw TeX without delimiters), note, and pause in seconds. Use short synchronized steps. Split long text or equations rather than shrinking text excessively. Supply slide (PNG or JPEG) on a section or step. Omit it for an original board. For slides, step.focus and step.mask accept lists of normalized [x,y,width,height] rectangles relative to the original image. Masking paints white, so prepare custom slides for complex backgrounds.
+A step contains a concise label and a single-line caption, optional say for spoken pronunciation, audio, eq (raw TeX without delimiters), note, and pause in seconds. Use short synchronized steps. Split long text or equations rather than shrinking text excessively. With slides, supply slide (PNG or JPEG) at section level for a whole section or at step level for specific steps. A step without its own image inherits the section slide. For mixed layouts, omit the section slide and specify images only on the selected steps. For board-only lessons, omit slide at both levels and remove stale focus and mask settings, including those inherited from a copied example. Keep source references. A player is a separate opt-in. For slides, step.focus and step.mask accept lists of normalized [x,y,width,height] rectangles relative to the original image. Masking paints white, so prepare custom slides for complex backgrounds.
 
     node scripts/build.cjs film voiced.json ready
 

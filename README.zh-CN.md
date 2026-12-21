@@ -27,6 +27,12 @@
 | [诊断与调整](references/adapt.md) | 经同意后逐题诊断，最多 3 题。根据解题步骤调整难度或补充前置知识。时间变化时保留已完成进度，重排剩余内容。 |
 | [教学与交付](references/delivery.md) | 按确认的范围和顺序组织内容。默认在聊天中交付，按需组合刷题、图文讲义、速查表、音频和视频。 |
 
+**视频画面**　选择视频后，Agent 会先确认要展示原 PPT 并同步讲解，还是只用板书、图示和公式推导。两种方式都可以按课件顺序讲。配套播放器和笔记可单独选择。
+
+![复利课视频截图，左边保留英文课件，右边用复利公式和 72 法则比较翻倍时间，下方同步显示中文字幕。](docs/eco-compounding.png)
+
+*宏观经济学复习课 · 第 7 章第 18 页 · 12:45。原 PPT 与分步板书同屏。*
+
 ## 本地构建与测试
 
 生成文件时，Agent 先把课程整理成 [JSON](references/example.json)。构建脚本读取 `lessons[].sections[]` 中的内容。个人课件和生成数据请放在仓库外。
@@ -56,3 +62,7 @@ node scripts/study.cjs references/example.json build/sample handout practice she
 - 修改图文样式用 [study.css](assets/study.css)。播放器的[页面模板](assets/player.html)和[交互逻辑](assets/player.js)独立维护。
 
 [交付检查清单](references/quality-check.md) · [提交问题](https://github.com/TomChen01/gpa-saver/issues)
+
+## 许可协议
+
+原创代码和文档采用 [MIT 协议](LICENSE)，版权归 TomChen01 所有。课程截图、原始课件及第三方材料不在该授权范围内，相关权利归各自权利人所有。
