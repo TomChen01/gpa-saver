@@ -10,12 +10,10 @@
 把这句话发给你的 Agent。
 
 ```text
-请安装并验证 https://github.com/TomChen01/gpa-saver，告诉我怎么用，若无法安装就按 SKILL.md 和相关指引在本次对话中带我复习。
+帮我安装 GPA Saver，装好后告诉我怎么用。https://github.com/TomChen01/gpa-saver
 ```
 
 附上课件或错题，直接说「用 GPA Saver 带我复习。我有 45 分钟，按主题讲，每个主题讲 1 道例题，再给我 3 道独立练习。」
-
-如果 Agent 无法访问 GitHub，可以[下载 ZIP](https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip) 并解压，让它从 [SKILL.md](SKILL.md) 开始读取。具体安装位置和唤起方式由所在平台决定。
 
 ## 工作原理
 

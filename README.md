@@ -10,12 +10,10 @@
 Send this message to your agent.
 
 ```text
-Install and verify https://github.com/TomChen01/gpa-saver and show me how to use it, or follow SKILL.md and its linked guides in this chat if installation is unavailable.
+Install GPA Saver from https://github.com/TomChen01/gpa-saver and show me how to start a study session.
 ```
 
 Attach your slides or a problem you missed. Try “Use GPA Saver to help me study for 45 minutes. Group the material by topic, walk me through 1 example per topic, then give me 3 problems to solve on my own.”
-
-If your agent can't reach GitHub, [download the ZIP](https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip), unzip it and ask the agent to start with [SKILL.md](SKILL.md). Installation paths and invocation syntax depend on the host.
 
 ## How it works
 
