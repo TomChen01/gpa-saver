@@ -3,79 +3,35 @@
   <p><a href="README.md">English</a>　·　<strong>简体中文</strong>　·　<a href="https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip">下载 ZIP</a></p>
 </div>
 
-**GPA Saver 是一个给 AI 助手用的考前复习 Skill。** 把课件、考试范围和剩余时间发给它，它会在聊天里带你复习。做题时写出步骤，它就能根据你卡住的那一步，决定下一题练什么。也可以直接要一份讲义、速查表、音频或视频。
+**GPA Saver** 是一个考前复习 Skill。它让 AI Agent 根据课件、可用时间和答题过程调整讲解与练习，支持按课次、主题、题型或薄弱点组织内容。
 
 ## 快速开始
 
-**1　复制这句话发给你的 Agent。** 无需指定平台或安装目录。
+把这句话发给你的 Agent。
 
 ```text
 请安装并验证 https://github.com/TomChen01/gpa-saver，告诉我怎么用，若无法安装就按 SKILL.md 和相关指引在本次对话中带我复习。
 ```
 
-**2　附上课件或贴一道错题，告诉它你还剩多少时间。** 可以直接试这句。
+附上课件或错题，直接说「用 GPA Saver 带我复习。我有 45 分钟，按主题讲，每个主题讲 1 道例题，再给我 3 道独立练习。」
 
-```text
-用 GPA Saver 带我复习条件概率。我还有 45 分钟，先出 1 道题，等我写完算式再讲。根据我错的那一步出下一题。
-```
+如果 Agent 无法访问 GitHub，可以[下载 ZIP](https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip) 并解压，让它从 [SKILL.md](SKILL.md) 开始读取。具体安装位置和唤起方式由所在平台决定。
 
-<details>
-<summary>我的助手可以用吗？如果它读不到 GitHub 怎么办？</summary>
+## 工作原理
 
-- **支持安装 Skill**　让 Agent 按当前平台的规则安装，确认能找到 `gpa-saver`，再告诉你是否需要新开对话。不同平台的唤起方式可能不同。
-- **能读文件，但不能安装**　让它读取 [SKILL.md](SKILL.md) 和里面引用的相关文件，只在这次对话里使用。下次开新对话可能需要重新提供。
-- **打不开 GitHub**　[下载 ZIP](https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip) 并解压，把文件夹交给能读本地文件的助手。只能粘贴文字时，从 [SKILL.md](SKILL.md) 和 [需求确认](references/intake.md) 开始，做题时再贴上[诊断规则](references/adapt.md)。
+[SKILL.md](SKILL.md) 是入口。Agent 在当前对话中执行 Markdown 指令，负责读取材料、跟踪进度和选择下一步。聊天模式无需启动服务或安装 Node.js。轮次和题量限制由 Agent 按指令执行。
 
-聊天复习无需运行脚本。要生成文件，助手还需要相应的执行权限和工具。
-
-</details>
-
-## 同样答了 37.5%，下一题为什么不同？
-
-> 全班 40 人，25 人到课，到课的人里有 15 人交了作业。**到课的人中**，交作业的占多少？
-
-| 你写的算式 | 卡在哪一步 | GPA Saver 接下来可以怎么问 |
-| --- | --- | --- |
-| 15 ÷ **40** = 37.5% | 除法算对了，但分母用了全班人数。 | 6 人小组里有 4 人参加讨论，3 人发言。求参加讨论的人中有多少比例发了言，分母选几？ |
-| 15 ÷ 25 = **37.5%** | 分母选对了，算百分比时出了错。 | 先把 15/25 约成 3/5。要把分母变成 100，分子要乘几？ |
-
-这道题的答案是 **15 ÷ 25 = 60%**。只看到「37.5%」，很难判断你在哪一步出了错。多写一行算式，下一题就可以更有针对性。
-
-## 按你的习惯复习
-
-**跟着课件学**　「按 Lecture 2 到 5 的顺序，略过重复页。每讲先解释概念、公式和符号，再带我做 1 道例题。保留英文术语。」
-
-**跨章节串起来**　「把这 3 份课件里讲假设检验的内容合在一起。用一张表说明什么时候用哪种检验，标出原页码。」
-
-**中途改计划**　「我只剩 12 分钟了。做过的题跳过，接下来用 9 分钟练刚错的题型，最后 3 分钟复盘。」
-
-开始前，助手只补问会影响复习的选择，**包括最终确认在内，最多 3 轮、共 10 个问题**。讲解例题和自己做的练习分开计数，都可以选 0 道。需求完整时可以说「直接开始」。如果想先测一下，最多 3 道诊断题，每次 1 道，单独计数。
-
-## 想带走什么？
-
-| 形式 | 可以直接这样说 |
+| 模块 | 行为 |
 | --- | --- |
-| 刷题 | 出 6 道混合题，逐题等我作答，最后再统一讲评。 |
-| 图文讲义 | 画出分布图，在图上标出拒绝域。用 LaTeX 写公式，并说明适用条件。 |
-| 速查表 | 压成 1 页，按「看到什么条件 → 选什么公式 → 容易错在哪」排列。 |
-| 音频 | 做成 8 分钟通勤复习，把图里的变化用语言讲清楚。 |
-| 视频 | 做一节 15 分钟的小课，边讲边写推导，另配一个带时间戳笔记的播放器。 |
+| [需求确认](references/intake.md) | 只询问缺失的信息。含最终确认，最多 3 轮、共 10 个问题。讲解例题与独立练习分别计数。 |
+| [诊断与调整](references/adapt.md) | 经同意后逐题诊断，最多 3 题。根据解题步骤调整难度或补充前置知识。时间变化时保留已完成进度，重排剩余内容。 |
+| [教学与交付](references/delivery.md) | 按确认的范围和顺序组织内容。默认在聊天中交付，按需组合刷题、图文讲义、速查表、音频和视频。 |
 
-可以组合选择。默认在聊天中学习，只有明确要求时才会生成网页。离线文件不会自动跟踪学习进度，想调整时回到对话里说即可。
+## 本地构建与测试
 
-<details>
-<summary>看一帧视频示例 · 怎样用均分解释算术平均数</summary>
+生成文件时，Agent 先把课程整理成 [JSON](references/example.json)。构建脚本读取 `lessons[].sections[]` 中的内容。个人课件和生成数据请放在仓库外。
 
-![左侧把 1、3、5 本书均分为每组 3 本，右侧板书从总量不变推导均值公式。](docs/lesson.png)
-
-画面来自[虚构统计课示例](references/example.json)。左边展示书怎样重新分配，右边保留推导，底部同步显示讲解。
-
-</details>
-
-<details>
-<summary>生成本地文件需要什么？</summary>
-
-助手负责读材料并写出课程内容。仓库里的脚本接收整理好的课程数据。要试做示例讲义、练习和速查表，请先安装 Node.js 20 或以上版本，再到仓库根目录运行以下命令。
+在仓库根目录用 **Node.js 20+** 运行以下命令，验证随附的统计课示例。
 
 ```sh
 npm ci
@@ -83,10 +39,20 @@ npm test
 node scripts/study.cjs references/example.json build/sample handout practice sheet
 ```
 
-打开 `build/sample/` 下的 `handout.html`、`practice.html` 或 `sheet.html`。再次运行请换新的输出目录。音视频另需 FFmpeg、ffprobe 和配音。可以提供录音，也可以使用兼容的语音模型。播放器模板为中文。详见[制作说明](references/production.md)。
+[study.cjs](scripts/study.cjs) 按参数选择输出。可以删去不需要的参数，每次构建请使用新的输出目录。
 
-</details>
+| 参数 | 小节字段 | 输出文件 |
+| --- | --- | --- |
+| `handout` | `notes`、`figures` | `handout.html` |
+| `practice` | `questions` | `practice.html` |
+| `sheet` | `sheet` | `sheet.html` |
 
-只向助手提供有权使用的材料，个人课件请放在仓库外。考试要求和关键答案请对照原始资料核实。诊断题只帮助选择练习方向，无法预测分数。
+**音视频** 另需 FFmpeg、ffprobe 和配音。视频由 [build.cjs](scripts/build.cjs) 的 `film` 命令生成 MP4 和 `timeline.json`。需要播放器时，用 `page` 从时间轴生成带同步笔记的页面，再用 `check` 校验媒体和页面。参见[制作说明](references/production.md)和[视频示例帧](docs/lesson.png)。
 
-[对话流程](references/intake.md) · [诊断与调整](references/adapt.md) · [教学方法](references/teaching.md) · [反馈问题](https://github.com/TomChen01/gpa-saver/issues)
+## 自定义
+
+- 更改提问顺序或诊断策略，编辑 [intake.md](references/intake.md) 或 [adapt.md](references/adapt.md)。修改轮次上限时，同步更新 [SKILL.md](SKILL.md)。
+- 更改概念、公式和例题的讲解顺序，参考 [teaching.md](references/teaching.md) 与 [formats.md](references/formats.md)。
+- 修改图文样式用 [study.css](assets/study.css)。播放器的[页面模板](assets/player.html)和[交互逻辑](assets/player.js)独立维护。
+
+[交付检查清单](references/quality-check.md) · [提交问题](https://github.com/TomChen01/gpa-saver/issues)
