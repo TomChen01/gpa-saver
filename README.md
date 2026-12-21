@@ -6,7 +6,13 @@ GPA Saver is a chat-first exam prep skill. Give it your slides and a time limit.
 
 ## Quick start
 
-**Codex CLI or IDE · macOS / Linux / Git Bash**
+**For one project**, run this from your course folder with npx and confirm the Codex installation.
+
+```sh
+npx skills add TomChen01/gpa-saver -a codex
+```
+
+**For all projects**, use this alternative on macOS, Linux or Git Bash. Choose one installation method.
 
 ```sh
 git clone https://github.com/TomChen01/gpa-saver.git "$HOME/.agents/skills/gpa-saver"

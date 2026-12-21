@@ -6,7 +6,13 @@ GPA Saver 是一个直接在聊天里使用的考前复习 Skill。给它课件�
 
 ## 快速配置
 
-**Codex CLI 或 IDE 插件用户**可以在 macOS、Linux 或 Git Bash 里运行这一行。
+**只在当前项目使用**　如果电脑上有 npx，在课程目录里运行以下命令。按提示确认安装到 Codex。
+
+```sh
+npx skills add TomChen01/gpa-saver -a codex
+```
+
+**在所有项目使用**　如果想跨课程使用，在 macOS、Linux 或 Git Bash 里运行下面这一行。两种方式选一种即可。
 
 ```sh
 git clone https://github.com/TomChen01/gpa-saver.git "$HOME/.agents/skills/gpa-saver"
