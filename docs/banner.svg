@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="224" viewBox="0 0 1200 224" role="img" aria-labelledby="title">
+  <title id="title">GPA Saver</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#b6e7da" stroke-opacity=".17"/>
+    </pattern>
+    <linearGradient id="board" x2="1" y2=".15">
+      <stop stop-color="#062f29"/><stop offset="1" stop-color="#105346"/>
+    </linearGradient>
+    <linearGradient id="cover"><stop stop-color="#062f29"/><stop offset=".82" stop-color="#062f29" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="224" rx="18" fill="url(#board)"/>
+  <rect width="1200" height="224" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="224" rx="18" fill="url(#cover)"/>
+  <g fill="#fffae9" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="bold" letter-spacing="-6">
+    <text x="54" y="149" textLength="243" lengthAdjust="spacingAndGlyphs">GPA</text><text x="338" y="149" font-style="italic" fill="#dbff88" textLength="290" lengthAdjust="spacingAndGlyphs">Saver</text>
+  </g>
+  <path d="M324 171 Q475 148 625 161 Q486 158 327 176Z" fill="#dbff88"/>
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M701 113 H779 C831 113 823 57 888 57 H1000" stroke="#fffbef" stroke-dasharray="7 12" stroke-width="4"/>
+    <path d="M701 113 H779 C840 113 819 169 885 169 H961 Q990 169 1018 141 L1090 70" stroke="#dbff88" stroke-width="6"/>
+    <path d="M1059 72 L1093 66 L1089 100" stroke="#dbff88" stroke-width="6"/>
+    <circle cx="779" cy="113" r="10" fill="#103c34" stroke="#dbff88" stroke-width="5"/>
+    <circle cx="960" cy="169" r="10" fill="#103c34" stroke="#dbff88" stroke-width="5"/>
+    <path d="M897 42 L925 71 M926 43 L896 72" stroke="#ffac8b" stroke-width="7"/>
+    <path d="M680 86h45v54h-45z" fill="#fffae9" stroke="#fffae9" stroke-width="5" transform="rotate(-9 703 113)"/>
+    <path d="M690 101h24m-24 11h24m-24 11h12" stroke="#104a3c" stroke-width="4" transform="rotate(-9 703 113)"/>
+    <path d="M1127 31 Q1127 55 1148 55 Q1127 55 1127 79 Q1127 55 1106 55 Q1127 55 1127 31" fill="#dbff88"/>
+    <path d="M1155 89v15m-7-7h14" stroke="#fffae9" stroke-width="3"/>
+  </g>
+</svg>

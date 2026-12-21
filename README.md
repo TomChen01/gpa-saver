@@ -1,72 +1,81 @@
-# GPA Saver
+<div align="center">
+  <img src="docs/banner.svg" width="100%" alt="GPA Saver">
+  <p><strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a>　·　<a href="https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip">Download ZIP</a></p>
+</div>
 
-[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/TomChen01/gpa-saver/releases/latest/download/GPA-Saver.zip)
-
-GPA Saver is a chat-first exam prep skill. Give it your slides and a time limit. It can check where you're stuck, teach from your material, and adjust the remaining work as you go.
+**GPA Saver is an exam prep skill for AI agents.** Give your agent your slides, exam scope and available study time. Show your work on a question and it picks the next exercise based on the step you missed. You can also ask for illustrated notes, a reference sheet, audio or video.
 
 ## Quick start
 
-**For one project**, run this from your course folder with npx and confirm the Codex installation.
-
-```sh
-npx skills add TomChen01/gpa-saver -a codex
-```
-
-**For all projects**, use this alternative on macOS, Linux or Git Bash. Choose one installation method.
-
-```sh
-git clone https://github.com/TomChen01/gpa-saver.git "$HOME/.agents/skills/gpa-saver"
-```
-
-Or extract the [release ZIP](https://github.com/TomChen01/gpa-saver/releases/latest/download/GPA-Saver.zip) into your home directory's `.agents/skills/` folder. Check that `.agents/skills/gpa-saver/SKILL.md` exists. For a single project, use that project's `.agents/skills/` instead.
-
-Open Codex, attach your material if you have it, and send this in chat.
+**1　Send this message to your agent.** It can choose the installation method for your platform.
 
 ```text
-$gpa-saver My stats exam is tomorrow. I have 45 minutes.
-Check where I get stuck on conditional probability, then quiz me one question at a time.
+Install and verify https://github.com/TomChen01/gpa-saver and show me how to use it, or follow SKILL.md and its linked guides in this chat if installation is unavailable.
 ```
 
-Chat works without a separate website, Node.js, Python or a speech model. If you already gave a complete brief, add “start now” to skip the interview. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills) if the skill is missing from the picker.
+**2　Attach your slides or paste a problem you missed.** Tell your agent how much time you have. Try this with or without slides.
 
-## What a session looks like
+```text
+Use GPA Saver to help me study conditional probability. I have 45 minutes. Ask one question, wait for me to show my work, then pick the next question based on where I went wrong.
+```
 
-**You** · I keep mixing up conditional probabilities. Give me a quick check first.
+<details>
+<summary>Will it work with my agent? What if it can't reach GitHub?</summary>
 
-**GPA Saver** · Of 40 students, 25 attended class. Of those 25, 15 submitted the assignment. What fraction of the attendees submitted it?
+- **Your agent can install skills.** Ask it to use its own installation method, verify it can find `gpa-saver` and tell you whether to start a new chat. The exact invocation depends on the platform.
+- **It can read files but can't install skills.** Have it follow [SKILL.md](SKILL.md) and the relevant linked files for this conversation. You may need to provide them again in a new chat.
+- **It can't open GitHub.** [Download the ZIP](https://github.com/TomChen01/gpa-saver/archive/refs/heads/main.zip), unzip it and share the folder with an agent that can read local files. For text-only chat, paste [SKILL.md](SKILL.md) and the [intake guide](references/intake.md), then the [diagnostic guide](references/adapt.md) for practice.
 
-**You** · 15/40, so 37.5%.
+Chat practice needs no scripts. Building files requires additional tools and permission to run them.
 
-**GPA Saver** · Your division works. The phrase “of the attendees” narrows the group to 25, so the answer is 15/25 = 60%. Let's isolate that step. Of 6 teammates, 4 joined a discussion and 3 of those spoke. Which number belongs in the denominator for the fraction of participants who spoke?
+</details>
 
-**You** · 4. I only have 12 minutes left. Make the rest harder.
+## Two students got 37.5%. What should each practice next?
 
-**GPA Saver** · We'll keep the work you finished and spend 3 minutes on each of the 3 remaining questions, with 3 minutes for review.
+> A class has 40 students. Of the 25 who attended, 15 handed in their homework. What percentage **of those who attended** handed it in?
 
-This is an illustrative exchange. The follow-up changes with the reasoning you give.
+| Your calculation | What happened | A possible follow-up |
+| --- | --- | --- |
+| 15 ÷ **40** = 37.5% | The division is right. You counted the whole class. | In a group of 6, 4 joined a discussion and 3 spoke. For the share of participants who spoke, which denominator would you use? |
+| 15 ÷ 25 = **37.5%** | You chose the right group. Check the percentage calculation. | Reduce 15/25 to 3/5. To get a denominator of 100, what must you multiply the numerator by? |
 
-## How the skill adapts
+The answer is **15 ÷ 25 = 60%**. A final answer alone hides the difference between these mistakes. Even one line of math gives your agent a reason to choose a different follow-up.
 
-- **A short interview.** At most 10 individual setup questions in 3 rounds, including the first message and final confirmation. It skips choices you've already made. You can accept the proposed plan or change one part.
-- **Optional diagnostic.** When you opt in, try up to 3 short subject questions, one at a time. A wrong setup leads to a prerequisite check. A correct setup with a calculation error leads to an arithmetic check. These are learning activities, separate from setup questions.
-- **Change direction in chat.** Say “slower”, “I have 10 minutes left”, “switch to English”, or “skip the examples”. It keeps your completed work and revises the remaining plan. Downloaded files don't monitor you. Bring feedback back to the conversation.
-- **Your structure.** Follow lectures, merge related topics across decks, group by question type or focus on weak areas. Choose worked examples and independent exercises separately, including zero.
+## Study your way
 
-## Choose your outputs
+**Follow the slides**　“Go through lectures 2–5 in order. Skip repeated slides. Explain each concept, formula and symbol before walking me through 1 example per lecture.”
 
-| Mode | What you can ask for |
+**Connect topics**　“Pull together the hypothesis tests across these 3 decks. Make a table of when to use each test and cite the original slide numbers.”
+
+**Change the plan halfway through**　“I only have 12 minutes left. Skip completed questions. Spend 9 minutes on the kind I missed and save 3 for review.”
+
+Setup takes **at most 3 rounds and 10 individual questions in total**, including confirmation. The agent skips decisions you've already made. Choose separate counts for worked examples and independent exercises, including zero. If your instructions are complete, say “start now”. An optional diagnostic uses up to 3 subject questions, one at a time, counted separately.
+
+## Choose what to take away
+
+| Format | Try asking for this |
 | --- | --- |
-| Practice | One question at a time with hints, a mock paper with delayed answers, or a self-check file |
-| Illustrated notes | A continuous explanation with definitions, diagrams, LaTeX and source pages |
-| Quick reference | A compact sheet of decision cues, formulas, conditions and common mistakes |
-| Audio | A listening-first explanation with spoken units, pauses and verbal descriptions of figures |
-| Video | Narrated slides and stepwise calculations, with an optional player and timestamped notes |
+| Practice | Give me 6 mixed questions, one at a time. Save all feedback until the end. |
+| Illustrated notes | Plot the distribution and shade the rejection region. Typeset formulas in LaTeX and explain when each applies. |
+| Quick reference | Fit the decision rule, formula and common mistake for each test on 1 page. |
+| Audio | Make an 8-minute commute recap. Describe what changes in each graph so I can follow by ear. |
+| Video | Make a 15-minute lesson with step-by-step derivations. Include a player with timestamped notes. |
 
-Combine only the formats you need. For example, “Group the slides by topic. Give me 1 worked example per topic and 6 practice questions total. Stay in chat.”
+Combine any formats. By default you study in chat. Web pages are optional and created only on request. Offline files don't monitor your progress. Tell the agent in chat when you want to change course.
 
-## Try the optional file builders
+<details>
+<summary>Preview a video frame · Explaining the mean by sharing books equally</summary>
 
-The assistant reads the material and writes the lesson. The builders render a structured lesson file. To try the fictional Chinese statistics sample with Node.js 20+, run these commands from the skill folder.
+![On the left, groups of 1, 3 and 5 books become 3 equal groups. On the right, the board derives the mean from the fixed total.](docs/lesson.png)
+
+This frame from the [fictional statistics lesson](references/example.json) shows the figure, derivation and narration caption together. The example is in Chinese.
+
+</details>
+
+<details>
+<summary>Requirements for local file generation</summary>
+
+Your agent reads the materials and writes the lesson. The bundled scripts render structured lesson data. To try the sample notes, practice set and reference sheet, run these commands from the repository root with Node.js 20 or newer.
 
 ```sh
 npm ci
@@ -74,10 +83,10 @@ npm test
 node scripts/study.cjs references/example.json build/sample handout practice sheet
 ```
 
-Open `build/sample/handout.html`, `practice.html` or `sheet.html` locally. Use a fresh output directory for a new run. Audio and video also need FFmpeg, ffprobe and narration. Supply your own clips or use the optional Python helper with a compatible local model. The sample player and its controls are in Chinese. See [production instructions](references/production.md) for media setup and localization.
+Open `handout.html`, `practice.html` or `sheet.html` in `build/sample/`. Use a fresh output directory for each run. Audio and video also require FFmpeg, ffprobe and narration. Supply recordings or use a compatible speech model. The player template is in Chinese. See the [production guide](references/production.md).
 
-## What to check before the exam
+</details>
 
-Keep private material outside the cloned folder. Share only material you have permission to use with your chosen assistant. Check generated answers, assumptions and exam rules against the original sources. A short diagnostic guides practice and cannot predict a grade.
+Keep personal materials outside the repository and share only what you have permission to use. Verify important answers and exam rules against your sources. The diagnostic guides practice and cannot predict your grade.
 
-[Conversation rules](references/intake.md) · [Adaptive teaching](references/adapt.md) · [Output formats](references/formats.md) · [Report a problem](https://github.com/TomChen01/gpa-saver/issues)
+[Conversation flow](references/intake.md) · [Adaptive practice](references/adapt.md) · [Teaching approach](references/teaching.md) · [Report an issue](https://github.com/TomChen01/gpa-saver/issues)
